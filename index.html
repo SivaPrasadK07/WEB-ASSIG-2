@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="CinemaScope - Discover trending, top-rated and now-playing movies using the TMDB API.">
+  <title>CinemaScope — Discover Movies</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+  <!-- TOAST NOTIFICATIONS -->
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <!-- NAVBAR -->
+  <nav class="navbar" role="navigation" aria-label="Main navigation">
+    <a class="navbar-brand" href="index.html" aria-label="CinemaScope Home">
+      <span class="brand-icon">🎬</span>Cinema<span>Scope</span>
+    </a>
+
+    <ul class="navbar-nav" id="nav-menu">
+      <li><a class="nav-link active" href="index.html">Home</a></li>
+      <li><a class="nav-link" href="search.html">Browse</a></li>
+      <li><a class="nav-link" href="favourites.html">❤️ Favourites</a></li>
+    </ul>
+
+    <div class="navbar-search">
+      <span class="search-icon" aria-hidden="true">🔍</span>
+      <input
+        type="search"
+        id="nav-search-input"
+        placeholder="Search movies..."
+        aria-label="Search movies"
+        autocomplete="off"
+      >
+    </div>
+
+    <button class="hamburger" id="hamburger" aria-label="Toggle menu" aria-expanded="false">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+  </nav>
+
+  <!-- MAIN CONTENT -->
+  <main class="main-content">
+
+    <!-- HERO SECTION -->
+    <section class="hero" id="hero-section" aria-label="Featured movie">
+      <img
+        class="hero-bg"
+        id="hero-backdrop"
+        src=""
+        alt="Featured movie backdrop"
+        aria-hidden="true"
+      >
+      <div class="hero-backdrop" aria-hidden="true"></div>
+      <div class="hero-content">
+        <div class="hero-badge">⭐ Trending This Week</div>
+        <h1 class="hero-title" id="hero-title">Loading...</h1>
+        <div class="hero-meta">
+          <div class="hero-rating" id="hero-rating">★ —</div>
+          <span class="hero-year" id="hero-year"></span>
+        </div>
+        <p class="hero-overview" id="hero-overview"></p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" id="hero-detail-btn" href="#">🎬 View Details</a>
+          <button class="btn btn-secondary" id="hero-fav-btn">♡ Favourite</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- TRENDING SECTION -->
+    <section class="section" aria-labelledby="trending-title">
+      <div class="section-header">
+        <h2 class="section-title" id="trending-title">🔥 <span>Trending</span> This Week</h2>
+        <a class="section-link" href="search.html">View all →</a>
+      </div>
+      <div class="movies-grid" id="trending-grid" role="list" aria-label="Trending movies"></div>
+    </section>
+
+    <!-- TOP RATED SECTION -->
+    <section class="section" aria-labelledby="toprated-title">
+      <div class="section-header">
+        <h2 class="section-title" id="toprated-title">🏆 <span>Top Rated</span> Movies</h2>
+        <a class="section-link" href="search.html">View all →</a>
+      </div>
+      <div class="movies-grid" id="toprated-grid" role="list" aria-label="Top rated movies"></div>
+    </section>
+
+    <!-- NOW PLAYING SECTION -->
+    <section class="section" aria-labelledby="nowplaying-title">
+      <div class="section-header">
+        <h2 class="section-title" id="nowplaying-title">🍿 <span>Now</span> In Theatres</h2>
+        <a class="section-link" href="search.html">View all →</a>
+      </div>
+      <div class="movies-grid" id="nowplaying-grid" role="list" aria-label="Now playing movies"></div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <p>
+      Powered by <a href="https://www.themoviedb.org/" target="_blank" rel="noopener noreferrer"></a> 
+    </p>
+  </footer>
+
+  <!-- SCRIPTS: api.js must load before index.js -->
+  <script src="assets/js/api.js"></script>
+  <script src="assets/js/index.js"></script>
+</body>
+</html>

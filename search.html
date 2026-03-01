@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Search and browse movies by title, genre, and more on CinemaScope.">
+  <title>Browse Movies — CinemaScope</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+  <style>
+    /* Additional remove fav button style for search page card */
+    .remove-fav-btn {
+      position: absolute;
+      top: 0.5rem;
+      left: 0.5rem;
+      background: rgba(229,9,20,0.85);
+      color: white;
+      border: none;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      font-size: 0.75rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.2s;
+      backdrop-filter: blur(4px);
+      z-index: 5;
+    }
+    .remove-fav-btn:hover {
+      background: rgba(229,9,20,1);
+      transform: scale(1.1);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- TOAST NOTIFICATIONS -->
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <!-- NAVBAR -->
+  <nav class="navbar" role="navigation" aria-label="Main navigation">
+    <a class="navbar-brand" href="index.html" aria-label="CinemaScope Home">
+      <span class="brand-icon">🎬</span>Cinema<span>Scope</span>
+    </a>
+
+    <ul class="navbar-nav" id="nav-menu">
+      <li><a class="nav-link" href="index.html">Home</a></li>
+      <li><a class="nav-link active" href="search.html">Browse</a></li>
+      <li><a class="nav-link" href="favourites.html">❤️ Favourites</a></li>
+    </ul>
+
+    <div class="navbar-search">
+      <span class="search-icon" aria-hidden="true">🔍</span>
+      <input
+        type="search"
+        id="nav-search-input"
+        placeholder="Search movies..."
+        aria-label="Search movies"
+        autocomplete="off"
+      >
+    </div>
+
+    <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+  </nav>
+
+  <!-- MAIN CONTENT -->
+  <main class="search-page">
+
+    <!-- SEARCH HERO -->
+    <div class="search-hero">
+      <h1 class="search-hero-title">Find Your Next <span>Favourite</span> Film</h1>
+      <p class="search-hero-subtitle">Search from thousands of movies or browse by genre</p>
+
+      <div class="search-box" role="search">
+        <span aria-hidden="true">🔍</span>
+        <input
+          type="search"
+          id="search-input"
+          placeholder="Search by movie title..."
+          aria-label="Search movies by title"
+          autocomplete="off"
+        >
+        <button id="search-btn" aria-label="Search">Search</button>
+      </div>
+    </div>
+
+    <!-- GENRE FILTER BAR -->
+    <div class="filters-bar" role="group" aria-label="Filter by genre">
+      <span class="filter-label">Genre:</span>
+      <div class="filter-chips" id="genre-chips" aria-label="Genre filters"></div>
+    </div>
+
+    <!-- RESULTS INFO -->
+    <p class="search-results-info" id="results-info" aria-live="polite"></p>
+
+    <!-- RESULTS GRID -->
+    <section class="section" style="padding-top:1rem;" aria-label="Search results">
+      <div class="movies-grid" id="results-grid" role="list" aria-label="Movie results"></div>
+    </section>
+
+    <!-- PAGINATION -->
+    <nav class="pagination" id="pagination" aria-label="Results pagination"></nav>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <p>
+      Powered by <a href="https://www.themoviedb.org/" target="_blank" rel="noopener noreferrer"></a>
+    </p>
+  </footer>
+
+  <script src="assets/js/api.js"></script>
+  <script src="assets/js/search.js"></script>
+</body>
+</html>
